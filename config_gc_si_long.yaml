@@ -1,0 +1,42 @@
+# ============================================================================
+# Futures Statistical Arbitrage Pipeline - Configuration
+# ============================================================================
+
+data:
+  tickers:
+    - "GC=F"
+    - "SI=F"
+  interval: "1h"
+  period: "2y"
+  storage_format: "parquet"
+  raw_data_dir: "outputs/raw"
+  clean_data_dir: "outputs/clean"
+
+cleaning:
+  max_gap_hours: 16
+  spike_threshold: 6.0
+  min_volume: 1
+  forward_fill_limit: 2
+
+features:
+  spread_type: "log_ratio"
+  zscore_window: 72
+  ou_halflife_window: 120
+  volatility_window: 24
+  volume_ratio_window: 24
+
+strategy:
+  entry_z: 3.0
+  exit_z: 0.0
+  stop_loss_z: 5.0
+  max_hold_bars: 27
+  trade_cost_bps: 1.0
+  position_size: 1.0
+  use_halflife_filter: false
+
+output:
+  results_dir: "outputs/results"
+  log_file: "outputs/pipeline.log"
+  trade_log: "outputs/results/trade_log.csv"
+  summary_file: "outputs/results/summary.txt"
+  plots_dir: "outputs/results/plots"
