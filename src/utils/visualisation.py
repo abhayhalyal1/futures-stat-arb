@@ -43,10 +43,19 @@ def plot_spread_and_zscore(
     """
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(14, 8), sharex=True)
 
+    # Figure out ticker names from the column names (close_ESF, close_NQF etc)
+    close_cols = [c for c in features.columns if c.startswith("close_")]
+    if len(close_cols) == 2:
+        t1 = close_cols[0].replace("close_", "")
+        t2 = close_cols[1].replace("close_", "")
+        pair_label = f"{t1}/{t2}"
+    else:
+        pair_label = "Spread"
+
     # Top: Spread
     ax1.plot(features.index, features["spread"], color="#2c3e50", linewidth=0.8, label="Spread (log ratio)")
-    ax1.set_ylabel("Log(ES/NQ)")
-    ax1.set_title("ES/NQ Spread and Z-Score with Trading Signals")
+    ax1.set_ylabel(f"Log({pair_label})")
+    ax1.set_title(f"{pair_label} Spread and Z-Score with Trading Signals")
     ax1.legend(loc="upper left", fontsize=8)
 
     # Mark entries and exits on spread

@@ -53,14 +53,11 @@ Summary stats, trade log CSV, five plots.
 git clone https://github.com/abhayhalyal1/futures-stat-arb.git
 cd futures-stat-arb
 pip install -r requirements.txt
-python main.py                                  # ES/NQ short hold (default)
-python main.py --config config_cl_bz.yaml       # CL/BZ short hold (best pair)
-python main.py --config config_gc_si.yaml       # GC/SI short hold
-python main.py --config config_zn_zb.yaml       # ZN/ZB short hold
-python main.py --config config_es_nq_long.yaml  # ES/NQ long hold
-python main.py --config config_zn_zb_long.yaml  # ZN/ZB long hold
-python main.py --config config_gc_si_long.yaml  # GC/SI long hold
+python main.py                              # runs default ES/NQ config
+python main.py --config config_cl_bz.yaml   # runs CL/BZ config
 ```
+
+Everything is in `config.yaml`. Change tickers, thresholds, windows, filters without touching code.
 
 ## Structure
 
